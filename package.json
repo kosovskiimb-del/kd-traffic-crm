@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "mkdir -p /tmp/kd-traffic-crm-src && base64 -d kd-traffic-crm-v1.2.zip.b64 > /tmp/kd-traffic-crm-src.zip && unzip -oq /tmp/kd-traffic-crm-src.zip -d /tmp/kd-traffic-crm-src && cp -R /tmp/kd-traffic-crm-src/kd-traffic-crm/app ./app && cp -R /tmp/kd-traffic-crm-src/kd-traffic-crm/lib ./lib && cp -R /tmp/kd-traffic-crm-src/kd-traffic-crm/supabase ./supabase && cp /tmp/kd-traffic-crm-src/kd-traffic-crm/tsconfig.json ./tsconfig.json && cp /tmp/kd-traffic-crm-src/kd-traffic-crm/next.config.ts ./next.config.ts && cp /tmp/kd-traffic-crm-src/kd-traffic-crm/postcss.config.mjs ./postcss.config.mjs && cp /tmp/kd-traffic-crm-src/kd-traffic-crm/tailwind.config.ts ./tailwind.config.ts && cp /tmp/kd-traffic-crm-src/kd-traffic-crm/.env.example ./.env.example && cp /tmp/kd-traffic-crm-src/kd-traffic-crm/.gitignore ./.gitignore && cp /tmp/kd-traffic-crm-src/kd-traffic-crm/README.md ./README.md",
+    "prebuild": "node -e \"const fs=require('fs'),cp=require('child_process');const b=['source.part1','source.part2','source.part3'].map(x=>fs.readFileSync(x,'utf8')).join('');fs.writeFileSync('/tmp/kd.zip',Buffer.from(b,'base64'));cp.execFileSync('unzip',['-oq','/tmp/kd.zip','-d','/tmp/kd']);for(const x of ['app','lib','supabase'])cp.execFileSync('cp',['-R','/tmp/kd/kd-traffic-crm/'+x,'./'+x]);for(const x of ['tsconfig.json','next.config.ts','postcss.config.mjs','tailwind.config.ts','.env.example','.gitignore','README.md'])cp.execFileSync('cp',['/tmp/kd/kd-traffic-crm/'+x,'./'+x]);\"",
     "build": "next build",
     "start": "next start"
   },
