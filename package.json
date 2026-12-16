@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node -e \"const fs=require('fs'),cp=require('child_process');const b=['source.part1','source.part2','source.part3'].map(x=>fs.readFileSync(x,'utf8')).join('');fs.writeFileSync('/tmp/kd.zip',Buffer.from(b,'base64'));cp.execFileSync('unzip',['-oq','/tmp/kd.zip','-d','/tmp/kd']);for(const x of ['app','lib','supabase'])cp.execFileSync('cp',['-R','/tmp/kd/kd-traffic-crm/'+x,'./'+x]);for(const x of ['tsconfig.json','next.config.ts','postcss.config.mjs','tailwind.config.ts','.env.example','.gitignore','README.md'])cp.execFileSync('cp',['/tmp/kd/kd-traffic-crm/'+x,'./'+x]);\"",
+    "prebuild": "node -e \"const cp=require('child_process');cp.execFileSync('unzip',['-oq','kd-traffic-crm-v1.2.zip','-d','/tmp/kd']);for(const x of ['app','lib','supabase'])cp.execFileSync('cp',['-R','/tmp/kd/kd-traffic-crm/'+x,'./'+x]);for(const x of ['tsconfig.json','next.config.ts','postcss.config.mjs','tailwind.config.ts','.env.example','.gitignore','README.md'])cp.execFileSync('cp',['/tmp/kd/kd-traffic-crm/'+x,'./'+x]);\"",
     "build": "next build",
     "start": "next start"
   },
