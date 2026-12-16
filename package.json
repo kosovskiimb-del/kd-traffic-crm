@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "base64 -d kd-traffic-crm-source.tar.gz.b64 | tar -xz --exclude=package.json",
+    "prebuild": "mkdir -p /tmp/kd-traffic-crm-src && base64 -d kd-traffic-crm-v1.2.zip.b64 > /tmp/kd-traffic-crm-src.zip && unzip -oq /tmp/kd-traffic-crm-src.zip -d /tmp/kd-traffic-crm-src && cp -R /tmp/kd-traffic-crm-src/kd-traffic-crm/app ./app && cp -R /tmp/kd-traffic-crm-src/kd-traffic-crm/lib ./lib && cp -R /tmp/kd-traffic-crm-src/kd-traffic-crm/supabase ./supabase && cp /tmp/kd-traffic-crm-src/kd-traffic-crm/tsconfig.json ./tsconfig.json && cp /tmp/kd-traffic-crm-src/kd-traffic-crm/next.config.ts ./next.config.ts && cp /tmp/kd-traffic-crm-src/kd-traffic-crm/postcss.config.mjs ./postcss.config.mjs && cp /tmp/kd-traffic-crm-src/kd-traffic-crm/tailwind.config.ts ./tailwind.config.ts && cp /tmp/kd-traffic-crm-src/kd-traffic-crm/.env.example ./.env.example && cp /tmp/kd-traffic-crm-src/kd-traffic-crm/.gitignore ./.gitignore && cp /tmp/kd-traffic-crm-src/kd-traffic-crm/README.md ./README.md",
     "build": "next build",
     "start": "next start"
   },
